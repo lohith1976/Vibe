@@ -1,0 +1,56 @@
+{
+  "appId": "com.vibe.desktop",
+  "productName": "VIBE Desktop",
+  "copyright": "Copyright © 2026 VIBE",
+  "directories": {
+    "output": "dist-release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "scripts/media-control.ps1",
+    "scripts/gsmtc-helper.ps1",
+    "scripts/system-volume.ps1",
+    "package.json"
+  ],
+  "fileAssociations": [
+    {
+      "ext": ["mp3", "wav", "flac", "m4a", "aac", "ogg", "opus", "webm"],
+      "name": "VIBE Audio File",
+      "description": "Audio Track",
+      "role": "Viewer",
+      "icon": "build/icon.ico"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "perMachine": false,
+    "createDesktopShortcut": "always",
+    "createStartMenuShortcut": true,
+    "shortcutName": "VIBE Desktop",
+    "artifactName": "VIBE-Setup.exe",
+    "runAfterFinish": true,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "uninstallDisplayName": "VIBE Desktop"
+  },
+  "portable": {
+    "artifactName": "VIBE-Portable.exe"
+  },
+  "asar": true
+}
